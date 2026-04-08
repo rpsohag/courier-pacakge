@@ -1,0 +1,74 @@
+{
+    "name": "zatiq/courier",
+    "description": "Enterprise-grade Laravel courier integration system for Bangladesh",
+    "keywords": [
+        "laravel",
+        "courier",
+        "shipping",
+        "bangladesh",
+        "logistics",
+        "steadfast",
+        "pathao",
+        "redx",
+        "carrybee",
+        "paperfly"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Zatiq",
+            "email": "info@zatiqeasy.com",
+            "homepage": "https://zatiqeasy.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^10.0|^11.0",
+        "illuminate/contracts": "^10.0|^11.0",
+        "illuminate/http": "^10.0|^11.0",
+        "guzzlehttp/guzzle": "^7.0",
+        "predis/predis": "^2.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0",
+        "orchestra/testbench": "^8.0|^9.0",
+        "mockery/mockery": "^1.0",
+        "laravel/pint": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Zatiq\\Courier\\": "src/"
+        },
+        "files": [
+            "src/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Zatiq\\Courier\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "test-coverage": "vendor/bin/phpunit --coverage",
+        "format": "vendor/bin/pint",
+        "format-check": "vendor/bin/pint --test"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Zatiq\\Courier\\CourierServiceProvider"
+            ],
+            "aliases": {
+                "Courier": "Zatiq\\Courier\\Facades\\Courier"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

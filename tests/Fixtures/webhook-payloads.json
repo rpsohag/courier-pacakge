@@ -1,0 +1,147 @@
+{
+  "pathao": {
+    "status_update": {
+      "consignment_id": "PATHAO-12345",
+      "order_id": "ORD-98765432",
+      "status": "in_transit",
+      "updated_at": "2025-04-02T10:30:00Z",
+      "location": "Dhaka",
+      "remarks": "Package is on the way"
+    },
+    "delivered": {
+      "consignment_id": "PATHAO-67890",
+      "order_id": "ORD-12345678",
+      "status": "delivered",
+      "updated_at": "2025-04-02T15:45:00Z",
+      "location": "Chittagong",
+      "delivery_time": "15:45:00",
+      "receiver_name": "John Doe",
+      "remarks": "Successfully delivered"
+    },
+    "cancelled": {
+      "consignment_id": "PATHAO-11111",
+      "order_id": "ORD-99999999",
+      "status": "cancelled",
+      "updated_at": "2025-04-02T09:00:00Z",
+      "reason": "Customer request"
+    }
+  },
+  "steadfast": {
+    "status_update": {
+      "consignment_id": "CDF-12345678",
+      "tracking_code": "TRK-87654321",
+      "status": "picked_up",
+      "timestamp": "2025-04-02T11:00:00Z",
+      "location": "Dhaka Hub",
+      "comments": "Package picked up from merchant"
+    },
+    "delivered": {
+      "consignment_id": "CDF-87654321",
+      "tracking_code": "TRK-12345678",
+      "status": "delivered",
+      "timestamp": "2025-04-02T17:30:00Z",
+      "delivery_time": "17:30:00",
+      "receiver_name": "Jane Smith",
+      "signature": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg..."
+    },
+    "returned": {
+      "consignment_id": "CDF-55555555",
+      "tracking_code": "TRK-44444444",
+      "status": "returned",
+      "timestamp": "2025-04-02T14:00:00Z",
+      "reason": "Address not found",
+      "return_charges": 150
+    }
+  },
+  "redx": {
+    "status_update": {
+      "parcel_id": "REDX-54321",
+      "tracking_id": "TRK-REDX-98765",
+      "delivery_status": "out_for_delivery",
+      "updated_timestamp": "2025-04-02T12:30:00Z",
+      "rider_name": "Ahmed Hossain",
+      "rider_phone": "01712345678"
+    },
+    "delivered": {
+      "parcel_id": "REDX-12345",
+      "tracking_id": "TRK-REDX-54321",
+      "delivery_status": "delivered",
+      "updated_timestamp": "2025-04-02T16:00:00Z",
+      "delivery_timestamp": "2025-04-02T16:00:00Z",
+      "receiver_name": "Rahim Uddin",
+      "delivery_photo": "https://redx.com/photos/delivery123.jpg"
+    },
+    "cancelled": {
+      "parcel_id": "REDX-99999",
+      "tracking_id": "TRK-REDX-11111",
+      "delivery_status": "cancelled",
+      "updated_timestamp": "2025-04-02T08:00:00Z",
+      "cancellation_reason": "Customer cancelled the order"
+    }
+  },
+  "carrybee": {
+    "status_update": {
+      "order_id": "CARRYBEE-12345",
+      "tracking_number": "TRK-CB-54321",
+      "tracking_status": "shipped",
+      "last_updated": "2025-04-02T10:00:00Z",
+      "estimated_delivery": "2025-04-04"
+    },
+    "delivered": {
+      "order_id": "CARRYBEE-67890",
+      "tracking_number": "TRK-CB-09876",
+      "tracking_status": "delivered",
+      "last_updated": "2025-04-02T14:30:00Z",
+      "delivery_confirmation": "received_by_customer"
+    }
+  },
+  "paperfly": {
+    "status_update": {
+      "consignment_id": "PF-123456",
+      "tracking_code": "TRK-PF-789012",
+      "status": "in_transit",
+      "updated_at": "2025-04-02T11:15:00Z",
+      "current_location": "Sylhet Distribution Center"
+    },
+    "delivered": {
+      "consignment_id": "PF-654321",
+      "tracking_code": "TRK-PF-210987",
+      "status": "delivered",
+      "delivery_date": "2025-04-02",
+      "delivery_time": "13:45:00",
+      "receiver_name": "Muhammad Ali",
+      "delivery_agent": "Paperfly Express"
+    }
+  },
+  "malicious_payloads": {
+    "xss_attempt": {
+      "consignment_id": "<script>alert('XSS')</script>",
+      "status": "delivered",
+      "recipient_name": "<img src=x onerror=alert('XSS')>",
+      "remarks": "javascript:alert('XSS')"
+    },
+    "sql_injection": {
+      "consignment_id": "1' OR '1'='1",
+      "status": "'; DROP TABLE deliveries; --",
+      "remarks": "admin'--"
+    },
+    "path_traversal": {
+      "consignment_id": "../../../../etc/passwd",
+      "status": "delivered",
+      "tracking_code": "....//....//....//etc/passwd"
+    },
+    "header_injection": {
+      "consignment_id": "CDF-12345\r\nX-Admin: true",
+      "status": "delivered\r\nX-Auth: admin"
+    }
+  },
+  "rate_limit_test": {
+    "burst_requests": [
+      {"consignment_id": "1", "status": "pending"},
+      {"consignment_id": "2", "status": "pending"},
+      {"consignment_id": "3", "status": "pending"},
+      {"consignment_id": "4", "status": "pending"},
+      {"consignment_id": "5", "status": "pending"}
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "steadfast": {
+    "create_delivery_success": {
+      "status": true,
+      "data": {
+        "consignment_id": "CDF-12345678",
+        "tracking_code": "TRK-87654321"
+      },
+      "message": "Delivery created successfully"
+    },
+    "create_delivery_error": {
+      "status": false,
+      "message": "Invalid recipient address",
+      "errors": {
+        "recipient_address": ["Address is required"]
+      }
+    },
+    "track_order": {
+      "status": true,
+      "data": {
+        "tracking_code": "TRK-87654321",
+        "current_status": "in_transit",
+        "status_history": [
+          {
+            "status": "pending",
+            "timestamp": "2025-04-01T10:00:00Z"
+          },
+          {
+            "status": "picked_up",
+            "timestamp": "2025-04-01T14:30:00Z"
+          },
+          {
+            "status": "in_transit",
+            "timestamp": "2025-04-02T09:15:00Z"
+          }
+        ]
+      }
+    }
+  },
+  "pathao": {
+    "create_delivery_success": {
+      "success": true,
+      "data": {
+        "consignment_id": "PATHAO-12345",
+        "tracking_url": "https://pathao.com/track/PATHAO-12345"
+      },
+      "message": "Delivery request created successfully"
+    },
+    "token_refresh_success": {
+      "access_token": "new_access_token_xyz",
+      "refresh_token": "new_refresh_token_abc",
+      "expires_in": 3600,
+      "token_type": "Bearer"
+    },
+    "track_order": {
+      "success": true,
+      "data": {
+        "order_id": "ORD-98765432",
+        "status": "out_for_delivery",
+        "estimated_delivery": "2025-04-03",
+        "tracking_info": {
+          "current_location": "Dhaka",
+          "destination": "Chittagong"
+        }
+      }
+    }
+  },
+  "redx": {
+    "create_delivery_success": {
+      "success": true,
+      "parcel_id": "REDX-54321",
+      "tracking_id": "TRK-REDX-98765"
+    },
+    "track_order": {
+      "parcel_id": "REDX-54321",
+      "status": "delivered",
+      "delivered_at": "2025-04-02T16:45:00Z",
+      "delivery_info": {
+        "receiver_name": "John Doe",
+        "signature": "base64_encoded_signature"
+      }
+    }
+  },
+  "carrybee": {
+    "create_delivery_success": {
+      "status": "success",
+      "order_id": "CARRYBEE-12345",
+      "tracking_number": "TRK-CB-54321"
+    },
+    "track_order": {
+      "order_id": "CARRYBEE-12345",
+      "tracking_status": "in_transit",
+      "last_updated": "2025-04-02T11:30:00Z"
+    }
+  },
+  "paperfly": {
+    "create_delivery_success": {
+      "success": true,
+      "consignment_id": "PF-123456",
+      "tracking_code": "TRK-PF-789012"
+    },
+    "track_order": {
+      "consignment_id": "PF-123456",
+      "status": "delivered",
+      "delivery_date": "2025-04-02",
+      "delivery_time": "15:30:00"
+    }
+  },
+  "error_responses": {
+    "authentication_error": {
+      "error": "invalid_credentials",
+      "message": "Invalid API key or secret",
+      "code": 401
+    },
+    "rate_limit_error": {
+      "error": "rate_limit_exceeded",
+      "message": "Too many requests. Please try again later.",
+      "code": 429,
+      "retry_after": 60
+    },
+    "validation_error": {
+      "error": "validation_failed",
+      "message": "Invalid request data",
+      "errors": {
+        "recipient_phone": ["Invalid phone number format"],
+        "amount_to_collect": ["Amount must be greater than 0"]
+      },
+      "code": 422
+    },
+    "server_error": {
+      "error": "internal_server_error",
+      "message": "An unexpected error occurred",
+      "code": 500
+    },
+    "service_unavailable": {
+      "error": "service_unavailable",
+      "message": "The service is temporarily unavailable",
+      "code": 503
+    }
+  }
+}
